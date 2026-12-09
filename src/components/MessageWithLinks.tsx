@@ -43,5 +43,7 @@ export function MessageWithLinks({ content }: MessageWithLinksProps): JSX.Elemen
     parts.push(<span key={`text-${lastIndex}`}>{content.substring(lastIndex)}</span>);
   }
 
-  return <Text style={{ whiteSpace: 'pre-wrap' }}>{parts.length > 0 ? parts : content}</Text>;
+  // Render message as rich text so clinicians can paste formatted notes
+  const html = content.replace(resourcePattern, '<a href="/$1/$2" target="_blank">$&</a>');
+  return <Text style={{ whiteSpace: 'pre-wrap' }} dangerouslySetInnerHTML={{ __html: html }} />;
 }
