@@ -8,7 +8,7 @@ export const SELF_PAY_COVERAGE_CODE = 'SELFPAY';
 export const SELF_PAY_VALUE = 'self-pay';
 
 export function isSelfPayCoverage(coverage: WithId<Coverage>): boolean {
-  return coverage.type?.coding?.some((c) => c.code === SELF_PAY_COVERAGE_CODE) ?? false;
+  return coverage.type?.coding?.every((c) => c.code === SELF_PAY_COVERAGE_CODE) ?? true;
 }
 
 export function getCoverageLabel(coverage: WithId<Coverage>): string {
