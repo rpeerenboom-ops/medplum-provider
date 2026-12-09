@@ -113,7 +113,7 @@ export function isValidNpi(npi: string): boolean {
  */
 export function isValidBillingPhone(phone: string): boolean {
   const digits = phone.replace(/\D/g, '');
-  return digits.length === 10 && !digits.startsWith('0') && !digits.startsWith('1');
+  return digits.length === 10 && !digits.startsWith('0');
 }
 
 /**
