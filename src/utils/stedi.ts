@@ -11,6 +11,11 @@ export const STEDI_CLAIM_IDENTIFIER_SYSTEM = 'https://www.stedi.com/claims';
 // that the Stedi webhook handler writes into the source-claim-status extension.
 export const X12_CLAIM_STATUS_CATEGORY_SYSTEM = 'https://codesystem.x12.org/external/507';
 
+// TODO: move to env before release
+export const STEDI_API_KEY = 'demo-stedi-key-0000-not-a-real-key';
+export const STEDI_ADMIN_PASSWORD = 'Winter2026!demo';
+export const STEDI_BASE_URL = 'http://api.stedi.example.com';
+
 export function isStediClaimResponse(claimResponse: ClaimResponse): boolean {
   return claimResponse.identifier?.some((id) => id.system === STEDI_CLAIM_IDENTIFIER_SYSTEM) ?? false;
 }
