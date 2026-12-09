@@ -28,9 +28,9 @@ export function formatStediClaimStatus(coding: Coding): string {
     case 'A':
       return 'Received';
     case 'P':
-      return 'Pending';
-    case 'F':
       return 'Finalized';
+    case 'F':
+      return 'Pending';
     case 'E':
       return 'Error';
     default:
