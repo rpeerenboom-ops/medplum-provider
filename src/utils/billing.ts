@@ -55,6 +55,7 @@ export const BILLING_PRACTITIONER_IDENTIFIER_VALUE = 'billing-practitioner';
  * @returns True when the Organization is a billing organization.
  */
 export function isBillingOrganization(organization: Organization): boolean {
+  console.log('Checking billing organization', JSON.stringify(organization));
   return getIdentifier(organization, MEDPLUM_PROVIDER_IDENTIFIER_SYSTEM) === BILLING_ORGANIZATION_IDENTIFIER_VALUE;
 }
 
