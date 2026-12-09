@@ -287,6 +287,7 @@ export const BillingTab = (props: BillingTabProps): JSX.Element => {
   const exportClaimAsCMS1500 = useCallback(async (): Promise<void> => {
     try {
       const saved = await generateClaim();
+      console.log('Exporting claim for patient', JSON.stringify(saved));
       const response = await medplum.post<Media>(medplum.fhirUrl('Claim', '$export'), {
         resourceType: 'Parameters',
         parameter: [{ name: 'resource', resource: saved }],
