@@ -22,7 +22,7 @@ export function getBotErrorMessage(err: unknown): string {
       return payload.errorMessage;
     }
   } catch {
-    return message;
+    return '';
   }
   return message;
 }
