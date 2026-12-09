@@ -59,21 +59,23 @@ Mark an open issue **blocked** when its status name contains "block" or "impedim
 
 The resume issue is the first In Progress issue. If none are in progress, it is the first issue in the sorted open list.
 
+Work type is the Jira issue type name (`issuetype.name`), such as Bug, Story, or Task. Show that name exactly. If it is missing, show "Unknown".
+
 ## Render this board and nothing else
 
 Use this heading order, these table columns, and these words. Omit a section only when its list is empty. Do not add a narrative, a sprint chart, or a recommendation.
 
 **My Jira** — weekday, date, and `TIME_ZONE`.
 
-**Resume** — one line: linked issue key, status, priority, summary. If there is no open issue, the line is "No open issues assigned to you."
+**Resume** — one line: linked issue key, work type, status, priority, summary. If there is no open issue, the line is "No open issues assigned to you."
 
 **Open** — counts only: open, in progress, blocked, due.
 
-**Open issues** — table columns: Key, Summary, Status, Priority, Updated, Due. Updated and Due are dates in `TIME_ZONE`. Summary is the Jira summary, trimmed to 80 characters.
+**Open issues** — table columns: Key, Type, Summary, Status, Priority, Updated, Due. Type is the work type. Updated and Due are dates in `TIME_ZONE`. Summary is the Jira summary, trimmed to 80 characters.
 
-**Needs attention** — blocked and due issues only. Each line is the linked key, the word blocked or due, and the evidence (status name or due date).
+**Needs attention** — blocked and due issues only. Each line is the linked key, work type, the word blocked or due, and the evidence (status name or due date).
 
-**Finished since yesterday** — table columns: Key, Summary, Resolved. Resolved is the time in `TIME_ZONE`.
+**Finished since yesterday** — table columns: Key, Type, Summary, Resolved. Type is the work type. Resolved is the time in `TIME_ZONE`.
 
 **Source** — both JQL strings exactly as run, the site name, and the issue counts returned.
 
