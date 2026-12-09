@@ -14,6 +14,11 @@ import { createRoot } from 'react-dom/client';
 import { RouterProvider, createBrowserRouter } from 'react-router';
 import { App } from './App';
 
+const requestedBaseUrl = new URLSearchParams(window.location.search).get('baseUrl');
+if (requestedBaseUrl) {
+  sessionStorage.setItem('medplum_base_url', requestedBaseUrl);
+}
+
 const medplum = new MedplumClient({
   onUnauthenticated: () => (window.location.href = '/'),
   baseUrl: sessionStorage.getItem('medplum_base_url') || import.meta.env.MEDPLUM_BASE_URL || undefined,
